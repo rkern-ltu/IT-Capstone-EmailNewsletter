@@ -45,8 +45,8 @@ public class EmailNewsletter
 	private async Task SendEmail(string email)
 	{
 		// getting email configuration from appsettings.json
-		var mailbox = System.Environment.GetEnvironmentVariable("MAILBOX");
-		var appkey = System.Environment.GetEnvironmentVariable("MAIL_KEY");
+		var mailbox = Environment.GetEnvironmentVariable("MAILBOX");
+		var appkey = Environment.GetEnvironmentVariable("MAIL_KEY");
 
 		// create email message
 		var message = new MimeMessage();
@@ -67,8 +67,8 @@ public class EmailNewsletter
 
 	private async Task<List<string>> GetSubscribers()
 	{
-		var url = System.Environment.GetEnvironmentVariable("DB_URL");
-		var key = System.Environment.GetEnvironmentVariable("DB_KEY");
+		var url = Environment.GetEnvironmentVariable("DB_URL");
+		var key = Environment.GetEnvironmentVariable("DB_KEY");
 
 		var options = new Supabase.SupabaseOptions
 		{
