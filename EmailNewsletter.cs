@@ -46,7 +46,7 @@ public class EmailNewsletter
 	{
 		// getting email configuration from appsettings.json
 		var mailbox = System.Environment.GetEnvironmentVariable("MAILBOX");
-		var appkey = System.Environment.GetEnvironmentVariable("APP_KEY");
+		var appkey = System.Environment.GetEnvironmentVariable("MAIL_KEY");
 
 		// create email message
 		var message = new MimeMessage();
