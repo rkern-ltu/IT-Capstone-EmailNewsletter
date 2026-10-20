@@ -25,7 +25,7 @@ public class EmailNewsletter
 
 
     [Function("EmailNewsletter")]
-    public async Task Run([TimerTrigger("0 0 8 * * 3")] TimerInfo myTimer)
+    public async Task Run([TimerTrigger("0 15 9 * * 2")] TimerInfo myTimer)
     {
         _logger.LogInformation("C# Timer trigger function executed at: {executionTime}", DateTime.Now);
 
