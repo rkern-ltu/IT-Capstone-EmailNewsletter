@@ -37,29 +37,31 @@ public class EmailNewsletter
 
 		(List<string> recipients, List<Event> events) data = await GetData();
 
-
-		// getting email configuration from envrionment variables
-		var mailbox = Environment.GetEnvironmentVariable("MAILBOX");
-		var appkey = Environment.GetEnvironmentVariable("MAIL_KEY");
-
-
-		using var client = new SmtpClient(); // MailKit.Net.Smtp, not System.Net.Mail
-		await client.ConnectAsync("smtp.gmail.com", 587, SecureSocketOptions.StartTls);
-		await client.AuthenticateAsync(mailbox, appkey);
-
-
-		var emailText = ComposeEmailBodyPlain(data.events);
-		var emailHTML = ComposeEmailBodyHTML(data.events);
-
-		foreach (var recipient in data.recipients)
+		if (data.events is not null && data.events.Count > 0)
 		{
-			var message = await BuildEmail(recipient, emailText, emailHTML, mailbox, appkey);
+			// getting email configuration from envrionment variables
+			var mailbox = Environment.GetEnvironmentVariable("MAILBOX");
+			var appkey = Environment.GetEnvironmentVariable("MAIL_KEY");
 
-			// send message
-			await client.SendAsync(message);
+
+			using var client = new SmtpClient(); // MailKit.Net.Smtp, not System.Net.Mail
+			await client.ConnectAsync("smtp.gmail.com", 587, SecureSocketOptions.StartTls);
+			await client.AuthenticateAsync(mailbox, appkey);
+
+
+			var emailText = ComposeEmailBodyPlain(data.events);
+			var emailHTML = ComposeEmailBodyHTML(data.events);
+
+			foreach (var recipient in data.recipients)
+			{
+				var message = await BuildEmail(recipient, emailText, emailHTML, mailbox, appkey);
+
+				// send message
+				await client.SendAsync(message);
+			}
+
+			await client.DisconnectAsync(true);
 		}
-
-		await client.DisconnectAsync(true);
 
 		if (myTimer.ScheduleStatus is not null)
         {
